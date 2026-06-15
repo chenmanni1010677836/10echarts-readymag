@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>半环形用工分布饼图</title>
+  <!-- 国内加速CDN，适配Readymag加载 -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <style>
+    * {margin:0;padding:0;box-sizing:border-box}
+    html,body {width:100%;height:100%;overflow:hidden;background:transparent}
+    #main {width:100%;height:100%}
+  </style>
+</head>
+<body>
+<div id="main"></div>
+<script>
+const chartDom = document.getElementById('main');
+const myChart = echarts.init(chartDom, null, {
+  renderer: 'canvas', // 强制canvas渲染，适配Readymag嵌入
+  useDirtyRect: false
+});
+// 替换为你的半环形饼图配置
+const option = {
+  backgroundColor: 'transparent',
+  tooltip: {
+    trigger: 'item',
+    formatter: '{b}<br>占比：{c}%'
+  },
+  legend: {
+    top: '5%',
+    left: 'center'
+  },
+  color: ['#d3e086', '#dca378', '#d3e086'],
+  series: [
+    {
+      name: '企业用工选择分布',
+      type: 'pie',
+      radius: ['40%', '70%'],
+      center: ['50%', '70%'],
+      startAngle: 180,
+      endAngle: 360,
+      padAngle: 5,
+      itemStyle: {
+        borderRadius: 8
+      },
+      data: [
+        { value: 4.3, name: '愿意拆分岗位剥离语音业务企业' },
+        { value: 81.7, name: '直接拒收听障求职者企业' },
+        { value: 14, name: '缴纳残保金替代招录残疾人企业' }
+      ]
+    }
+  ]
+};
+myChart.setOption(option);
+// 关键：iframe缩放时图表自动适配
+window.addEventListener('resize', ()=>{
+  myChart.resize(); // 强制重绘，避免Readymag缩放后图表变形
+});
+</script>
+</body>
+</html>
